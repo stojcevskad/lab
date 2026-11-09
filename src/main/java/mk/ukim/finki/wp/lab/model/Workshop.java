@@ -6,6 +6,8 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class Workshop {
+    private Long id;
+    private Instructor instructor;
     private String title;
     private String category;
     private double price;

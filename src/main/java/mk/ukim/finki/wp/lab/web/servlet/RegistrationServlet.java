@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-@WebServlet(name = "RegistrationServlet", urlPatterns = "/registration")
+@WebServlet(name = "RegistrationServlet", urlPatterns = "/servlet/registration")
 public class RegistrationServlet extends HttpServlet {
 
     private final RegistrationService registrationService;
@@ -47,7 +47,7 @@ public class RegistrationServlet extends HttpServlet {
             resp.setContentType("text/html;charset=UTF-8");
             templateEngine.process("registrationConfirmation.html", context, resp.getWriter());
         } catch (IllegalArgumentException e) {
-            resp.sendRedirect("/?errorMessage="
+            resp.sendRedirect("/servlet/workshops?errorMessage="
                     + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8));
         }
     }

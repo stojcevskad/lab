@@ -36,7 +36,7 @@
 <main>
     <p class="error" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
 
-    <form action="/" method="GET">
+    <form action="/workshops" method="GET">
         <h2>Search workshops:</h2>
         <label>Title or category contains:</label>
         <input type="text" name="text">
@@ -44,16 +44,45 @@
         <input type="number" name="maxPrice" min="0" step="0.01">
         <input type="submit" value="Search">
     </form>
-
+    <h2>Manage workshops:</h2>
+    <p><a th:href="@{/workshops/workshop-form}">Add new workshop</a></p>
+    <table border="1" cellpadding="6" style="width:100%; border-collapse:collapse;">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Free seats</th>
+            <th>Instructor</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="w : ${workshops}">
+            <td th:text="${w.title}"></td>
+            <td th:text="${w.category}"></td>
+            <td th:text="${w.price} + ' MKD'"></td>
+            <td th:text="${w.capacity}"></td>
+            <td th:text="${w.instructor != null} ? ${w.instructor.name + ' ' + w.instructor.surname} : '-'"></td>
+            <td>
+                <a th:href="@{/workshops/workshop-form/{id}(id=${w.id})}">Edit</a>
+                <form method="POST" style="display:inline; margin:0;"
+                      th:action="@{/workshops/delete/{id}(id=${w.id})}">
+                    <input type="submit" value="Delete">
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
     <form action="/registration" method="POST">
         <h2>Choose a workshop:</h2>
         <div class="workshop-option" th:each="w : ${workshops}">
             <input type="radio" name="workshopTitle"
                    th:value="${w.title}"
                    th:disabled="${w.capacity == 0}"
-                   th:id="${w.title}">
-            <label th:for="${w.title}"
-                   th:text="'Title: ' + ${w.title} + ', Category: ' + ${w.category} + ', Price: ' + ${w.price} + ' MKD, Free seats: ' + ${w.capacity}"></label>
+                   th:id="'workshop-' + ${w.id}">
+            <label th:for="'workshop-' + ${w.id}"
+                   th:text="'Title: ' + ${w.title} + ', Category: ' + ${w.category} + ', Price: ' + ${w.price} + ' MKD, Free seats: ' + ${w.capacity} + ', Instructor: ' + (${w.instructor != null} ? ${w.instructor.name + ' ' + w.instructor.surname} : '-')"></label>
         </div>
 
         <h2>Enter your information:</h2>
