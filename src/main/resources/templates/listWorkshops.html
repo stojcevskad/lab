@@ -44,6 +44,19 @@
         <input type="number" name="maxPrice" min="0" step="0.01">
         <input type="submit" value="Search">
     </form>
+
+    <form action="/workshops" method="GET">
+        <h2>Filter by instructor:</h2>
+        <select name="instructorId">
+            <option th:each="i : ${instructors}"
+                    th:value="${i.id}"
+                    th:text="${i.name + ' ' + i.surname}"
+                    th:selected="${selectedInstructorId != null and selectedInstructorId == i.id}"></option>
+        </select>
+        <input type="submit" value="Filter">
+        <a th:href="@{/workshops}">Show all</a>
+    </form>
+
     <h2>Manage workshops:</h2>
     <p><a th:href="@{/workshops/workshop-form}">Add new workshop</a></p>
     <table border="1" cellpadding="6" style="width:100%; border-collapse:collapse;">

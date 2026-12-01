@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import mk.ukim.finki.wp.lab.model.Workshop;
+import mk.ukim.finki.wp.lab.service.InstructorService;
 import mk.ukim.finki.wp.lab.service.WorkshopService;
 import org.thymeleaf.context.WebContext;
 import org.thymeleaf.spring6.SpringTemplateEngine;
@@ -18,10 +19,14 @@ import java.util.List;
 public class WorkshopListServlet extends HttpServlet {
 
     private final WorkshopService workshopService;
+    private final InstructorService instructorService;
     private final SpringTemplateEngine templateEngine;
 
-    public WorkshopListServlet(WorkshopService workshopService, SpringTemplateEngine templateEngine) {
+    public WorkshopListServlet(WorkshopService workshopService,
+                               InstructorService instructorService,
+                               SpringTemplateEngine templateEngine) {
         this.workshopService = workshopService;
+        this.instructorService = instructorService;
         this.templateEngine = templateEngine;
     }
 
@@ -46,6 +51,7 @@ public class WorkshopListServlet extends HttpServlet {
                 : workshopService.listAll();
 
         context.setVariable("workshops", workshops);
+        context.setVariable("instructors", instructorService.findAll());
         context.setVariable("errorMessage", req.getParameter("errorMessage"));
 
         resp.setContentType("text/html;charset=UTF-8");
